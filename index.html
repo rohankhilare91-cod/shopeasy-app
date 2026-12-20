@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEasy: Mobile Shopping App</title>
+<meta name="description" content="ShopEasy is a React Native shopping app with a cart, login, cloud orders, camera, location and notifications. Capstone project of Rohan Balu Khilare.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f2f4f8;
+    --text: #14202e;
+    --muted: #5b6676;
+    --accent: #1f5fbf;
+    --accent-text: #ffffff;
+    --border: #dfe4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1621;
+      --surface: #19222f;
+      --text: #eef2f8;
+      --muted: #a2aebf;
+      --accent: #5b9bff;
+      --accent-text: #08101c;
+      --border: #2a3546;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+  header { padding: 56px 0 32px; text-align: center; }
+  header h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 8px; letter-spacing: -0.02em; }
+  header p { color: var(--muted); margin: 0 auto; max-width: 620px; font-size: 1.1rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600;
+    text-decoration: none; background: var(--accent); color: var(--accent-text);
+  }
+  .btn.light { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  section { margin-top: 56px; }
+  h2 { font-size: 1.6rem; margin: 0 0 16px; }
+  .video-wrap { max-width: 380px; margin: 0 auto; }
+  .video-wrap iframe {
+    width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 14px; background: #000;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+  figcaption { text-align: center; color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+  ul.features { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  ul.features li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 0.95rem; }
+  footer { margin-top: 64px; text-align: center; color: var(--muted); font-size: 0.95rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ShopEasy</h1>
+    <p>A mobile shopping app built with React Native. Browse products, fill a cart, log in, place orders and see your order history.</p>
+    <div class="buttons">
+      <a class="btn" href="#demo">Watch the demo</a>
+      <a class="btn light" href="https://github.com/rohankhilare91-cod/shopeasy-app">GitHub repository</a>
+    </div>
+  </header>
+
+  <section id="demo">
+    <h2>Demo video</h2>
+    <div class="video-wrap">
+      <iframe src="https://drive.google.com/file/d/1_X53l9K4MpZBV_Hh8PYL7rRC5UtRXcn2/preview" allow="autoplay" allowfullscreen title="ShopEasy demo video"></iframe>
+    </div>
+    <p style="text-align:center"><a href="https://drive.google.com/file/d/1_X53l9K4MpZBV_Hh8PYL7rRC5UtRXcn2/view?usp=sharing">Open the video in Google Drive</a></p>
+  </section>
+
+  <section>
+    <h2>Screenshots</h2>
+    <div class="grid">
+      <figure><img loading="lazy" src="screenshots/01-shop.jpeg" alt="Shop screen with products and categories"><figcaption>Shop</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/02-details.jpeg" alt="Product details screen"><figcaption>Product details</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/03-cart.jpeg" alt="Cart with quantities and total"><figcaption>Cart</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/04-login.jpeg" alt="Login screen"><figcaption>Login</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/05-profile.jpeg" alt="Profile with photo and orders"><figcaption>Profile and orders</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/07-location.jpeg" alt="Delivery location in the cart"><figcaption>Delivery location</figcaption></figure>
+      <figure><img loading="lazy" src="screenshots/08-notification.jpeg" alt="Order notification"><figcaption>Notification</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <ul class="features">
+      <li><strong>Products.</strong> Search and category filters with a detail screen for each item.</li>
+      <li><strong>Cart.</strong> Quantity buttons, remove and an automatic total. It is saved on the phone.</li>
+      <li><strong>Login.</strong> Register and log in with email and password using Firebase Authentication.</li>
+      <li><strong>Cloud orders.</strong> Orders are saved in Cloud Firestore and protected by security rules, so each user sees only their own.</li>
+      <li><strong>Phone features.</strong> Profile photo from the camera or gallery, delivery location from GPS and local notifications.</li>
+      <li><strong>Reliable.</strong> Clear error messages and an error screen that catches crashes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <div class="tags">
+      <span>React Native</span><span>Expo</span><span>React Navigation</span><span>Firebase Auth</span><span>Cloud Firestore</span><span>AsyncStorage</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Documentation</h2>
+    <p>
+      <a href="https://github.com/rohankhilare91-cod/shopeasy-app/blob/main/docs/architecture.md">Architecture, data model and backend setup</a><br>
+      <a href="https://github.com/rohankhilare91-cod/shopeasy-app/blob/main/docs/wireframes.md">UI wireframes</a><br>
+      <a href="https://github.com/rohankhilare91-cod/shopeasy-app">Source code on GitHub</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>Capstone project by Rohan Balu Khilare, Mobile App Development internship at Codomax Digital Solutions.</p>
+  </footer>
+</main>
+</body>
+</html>
